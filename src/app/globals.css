@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #f8f4ee;
+  --color-cream: #efe7da;
+  --color-sand: #e2d5c1;
+  --color-ink: #1d1a17;
+  --color-stone: #6b625a;
+  --color-gold: #b08433;
+  --color-gold-light: #d9b66a;
+  --color-gold-dark: #8a6420;
+  --color-blush: #ead8cf;
+  --color-success: #3d7a55;
+  --color-danger: #a8402f;
+  --font-display: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-gold-dark);
+  font-weight: 600;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.8rem 1.5rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--color-ink);
+  color: var(--color-ivory);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--color-gold-dark);
+}
+.btn-gold {
+  background: linear-gradient(135deg, var(--color-gold-light), var(--color-gold));
+  color: var(--color-ink);
+}
+.btn-gold:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+.btn-outline {
+  border: 1px solid var(--color-ink);
+  color: var(--color-ink);
+}
+.btn-outline:hover {
+  background: var(--color-ink);
+  color: var(--color-ivory);
+}
+.btn-wa {
+  background: #1f9d55;
+  color: white;
+}
+.btn-wa:hover {
+  background: #17824a;
+}
+
+.input {
+  width: 100%;
+  border: 1px solid var(--color-sand);
+  background: white;
+  border-radius: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.input:focus {
+  border-color: var(--color-gold);
+  box-shadow: 0 0 0 3px rgb(176 132 51 / 0.15);
+}
+.label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+  color: var(--color-stone);
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--color-sand);
+  border-radius: 1.25rem;
+}
+
+.shimmer-gold {
+  background: linear-gradient(110deg, var(--color-gold-dark) 20%, var(--color-gold-light) 40%, var(--color-gold-dark) 60%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.fade-up {
+  animation: fadeUp 0.7s ease both;
+}
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.marquee {
+  animation: marquee 30s linear infinite;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer-gold,
+  .fade-up,
+  .marquee {
+    animation: none;
+  }
+}
